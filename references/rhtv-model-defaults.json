@@ -1,0 +1,85 @@
+{
+  "server": "rhTV",
+  "scope": "明确使用 rhTV 时的可选预设。用户要求和项目锁定优先，提交前查询实际账号的模型目录、参数与费用。",
+  "updated": "2026-12-14",
+  "image": {
+    "family": "Midjourney（悠船）",
+    "stages": [
+      "初稿",
+      "定稿"
+    ],
+    "defaultVariant": "V8.2 Fast",
+    "selection": "初稿与定稿沿用同一版本。参考图只用于指导全新生成。",
+    "modelCodes": {
+      "TEXT_IMAGE": "youchuan-text-to-image-v8.2-fast",
+      "IMAGE_IMAGE": "youchuan-image-to-image-v8.2-fast"
+    }
+  },
+  "video": {
+    "defaults": {
+      "resolution": "480p"
+    },
+    "selection": "两个系列都按 480p 选择对应输入方式。未指定时优先用 HappyWan，片段重拍用 Seedance 2.5。每次只选一个入口，用户指定的模型不可用时说明情况。",
+    "models": [
+      {
+        "name": "HappyWan",
+        "modelCodes": {
+          "TEXT_VIDEO": "text-video-alibaba-happywan-standard",
+          "MULTIMODAL_VIDEO": "multimodal-video-alibaba-happywan-standard-reference",
+          "START_END_VIDEO": "start-end-video-alibaba-happywan-preview",
+          "START_VIDEO": "start-video-alibaba-happywan-preview",
+          "VIDEO_EDIT": "video-edit-alibaba-happywan-standard-reference",
+          "VIDEO_EXTEND": "video-extend-alibaba-happywan-standard-reference"
+        }
+      },
+      {
+        "name": "Seedance 2.5",
+        "modelCodes": {
+          "TEXT_VIDEO": "text-video-seedance-2.5-token",
+          "MULTIMODAL_VIDEO": "multimodal-t-video-seedance-2.5-token",
+          "START_END_VIDEO": "start-end-video-seedance-2.5-token",
+          "START_VIDEO": "start-video-seedance-2.5-token",
+          "VIDEO_EDIT": "video-edit-seedance-2.5-token",
+          "VIDEO_EXTEND": "video-extend-seedance-2.5-token",
+          "VIDEO_CLIP_RESHOOT": "video-clip-reshoot-seedance-2.5-token"
+        }
+      }
+    ],
+    "pending": [
+      {
+        "name": "Magi-2",
+        "status": "verify_before_use",
+        "modelCode": null,
+        "selection": "作为偏好保留。后续使用前重新查询 rhTV 账号目录，上架后核实模型代码和 480p 支持情况再绑定。"
+      }
+    ]
+  },
+  "music": {
+    "instrumental": {
+      "name": "Mureka-V9-伴奏生成",
+      "modelCode": "text-audio-mureka-ai-mureka-v9",
+      "when": "纯配乐、无歌词伴奏、背景音乐",
+      "input": "prompt"
+    },
+    "songFromDescription": {
+      "name": "苏诺-Single-V6",
+      "modelCode": "text-music-rhart-audio-suno-v6-single",
+      "when": "描述主题、情绪或曲风来创作歌曲",
+      "input": "description"
+    },
+    "songFromLyrics": {
+      "name": "苏诺-Custom-V6",
+      "modelCode": "text-music-rhart-audio-suno-v6-custom",
+      "when": "按已有歌词创作歌曲",
+      "input": "prompt",
+      "required": [
+        "prompt",
+        "title",
+        "tags"
+      ],
+      "defaults": {
+        "autoLyrics": "false"
+      }
+    }
+  }
+}

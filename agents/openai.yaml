@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI 资源调度"
+  short_description: "统筹 Google AI Pro、rhTV 会员和本地资源，按任务选择模型与算力"
+  default_prompt: "使用 $ai-resource-router 为当前任务分配合适的订阅资源和本地工具。"
